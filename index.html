@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Mega Ofertas no WhatsApp</title>
+<meta name="description" content="Grupo gratuito de ofertas e cupons do Mercado Livre no WhatsApp. Só admins postam e você sai quando quiser.">
+<!-- PIXEL DO META: cole aqui o código do seu Pixel quando tiver (opcional) -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0f1115; color: #fff; padding: 24px;
+  }
+  .card { max-width: 420px; width: 100%; text-align: center; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+  h1 span { color: #ffd400; }
+  p { color: #c9ccd3; font-size: 16px; margin: 0 0 20px; }
+  .status { font-size: 15px; color: #9aa0aa; margin-bottom: 18px; }
+  .btn {
+    display: block; width: 100%; padding: 18px; border-radius: 12px;
+    background: #25d366; color: #0b2e17; font-weight: 800; font-size: 19px;
+    text-decoration: none;
+  }
+  ul { list-style: none; padding: 0; margin: 22px 0 0; color: #c9ccd3; font-size: 15px; }
+  li { margin: 6px 0; }
+  small { display: block; margin-top: 22px; color: #6b717c; font-size: 12px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Grupo <span>Mega Ofertas</span></h1>
+    <p>Ofertas e cupons do Mercado Livre todos os dias no seu WhatsApp: eletrônicos, casa, beleza e mais.</p>
+    <div class="status" id="status">Abrindo o grupo no WhatsApp…</div>
+    <a class="btn" id="entrar" href="https://chat.whatsapp.com/BjO38lNRSGBBbSh1YIpzRK">Entrar no grupo grátis</a>
+    <ul>
+      <li>✅ Grátis</li>
+      <li>✅ Só admins postam</li>
+      <li>✅ Sai quando quiser</li>
+    </ul>
+    <small>Se o WhatsApp não abrir sozinho, toque no botão verde.</small>
+  </main>
+<script>
+  // Código do convite do grupo (a parte depois de chat.whatsapp.com/)
+  var CODIGO = "BjO38lNRSGBBbSh1YIpzRK";
+  var web = "https://chat.whatsapp.com/" + CODIGO;
+  var app = "whatsapp://chat?code=" + CODIGO;
+  var celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  setTimeout(function () {
+    // No celular, tenta abrir direto no app; se não abrir, cai no link normal
+    if (celular) {
+      window.location.href = app;
+      setTimeout(function () { window.location.href = web; }, 1500);
+    } else {
+      window.location.href = web;
+    }
+  }, 800);
+
+  setTimeout(function () {
+    document.getElementById("status").textContent = "Não abriu? Toque no botão abaixo:";
+  }, 3500);
+</script>
+</body>
+</html>
